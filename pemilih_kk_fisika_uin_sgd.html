@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemilihan Kelompok Keahlian (KK) Fisika — UIN Sunan Gunung Djati Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    .bar-transition {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Print styling for clean PDF/paper summary */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      main {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 relative overflow-hidden">
+    <!-- Subtle Science Grid Pattern -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image: radial-gradient(#22d3ee 1px, transparent 1px); background-size: 24px 24px;">
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-semibold tracking-wide uppercase">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="2"></circle>
+              <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
+            </svg>
+            Fisika • UIN Sunan Gunung Djati Bandung
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Kompas Pemilihan <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Kelompok Keahlian (KK)</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Bantu tentukan KK yang paling cocok untukmu berdasarkan perpaduan <strong class="text-white">nilai akademik Semester 1–3</strong> dan <strong class="text-white">5 pertanyaan minat</strong>, lengkap dengan strategi target mata kuliah <strong class="text-white">Semester 4</strong>.
+          </p>
+        </div>
+        <!-- Live IPK Badge -->
+        <div class="bg-slate-800/90 backdrop-blur border border-slate-700 rounded-2xl p-4 sm:p-5 flex items-center gap-4 self-start md:self-auto min-w-[210px]">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-cyan-500/20">
+            IPK
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 font-medium">IPK Sementara (Smt 1–3)</div>
+            <div id="header-ipk" class="text-2xl font-extrabold text-white tabular-nums">0.00</div>
+            <div id="header-sks" class="text-xs text-emerald-400 font-medium">0 / 59 SKS dinilai</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy Notice Banner -->
+      <div class="mt-6 flex items-center gap-2 text-xs text-slate-300 bg-slate-800/60 border border-slate-700/80 rounded-xl px-4 py-2.5 w-fit">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        <span><strong>Privasi Terjaga:</strong> Aplikasi ini berjalan 100% di browser kamu. Tidak ada data nilai atau jawaban yang disimpan ke server mana pun.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Stepper Navigation -->
+    <nav aria-label="Tahapan" class="mb-8 no-print">
+      <ol class="grid grid-cols-3 gap-2 sm:gap-4">
+        <li>
+          <button type="button" onclick="goToStep(1)" id="step-btn-1"
+            class="w-full text-left p-3 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3">
+            <span id="step-num-1" class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0">1</span>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold uppercase tracking-wider opacity-75">Langkah 1</div>
+              <div class="text-xs sm:text-sm font-bold truncate">Input Nilai Smt 1–3</div>
+            </div>
+          </button>
+        </li>
+        <li>
+          <button type="button" onclick="goToStep(2)" id="step-btn-2"
+            class="w-full text-left p-3 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3">
+            <span id="step-num-2" class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0">2</span>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold uppercase tracking-wider opacity-75">Langkah 2</div>
+              <div class="text-xs sm:text-sm font-bold truncate">5 Pertanyaan Minat</div>
+            </div>
+          </button>
+        </li>
+        <li>
+          <button type="button" onclick="goToStep(3)" id="step-btn-3"
+            class="w-full text-left p-3 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3">
+            <span id="step-num-3" class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0">3</span>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold uppercase tracking-wider opacity-75">Langkah 3</div>
+              <div class="text-xs sm:text-sm font-bold truncate">Hasil & Target Smt 4</div>
+            </div>
+          </button>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- ==================== STEP 1: INPUT NILAI ==================== -->
+    <section id="step-1" class="animate-fade-in space-y-6">
+      <!-- Action Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Input Nilai Mata Kuliah (Semester 1–3)</h2>
+          <p class="text-sm text-slate-500">Pilih huruf mutu untuk setiap mata kuliah. Nilai default kosong tidak akan dihitung ke IPK.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="loadPreset('acak')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-50 text-cyan-700 hover:bg-cyan-100 border border-cyan-200 transition">
+            ✨ Isi Contoh Acak
+          </button>
+          <button type="button" onclick="loadPreset('robotika')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+            🤖 Preset Instrumentasi
+          </button>
+          <button type="button" onclick="resetGrades()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600 border border-slate-200 transition">
+            Reset Nilai
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade Legend -->
+      <div class="flex flex-wrap gap-2 text-xs text-slate-600 bg-slate-100/80 px-4 py-2.5 rounded-xl border border-slate-200/80">
+        <span class="font-semibold text-slate-700 mr-1">Skala Mutu UINSGD:</span>
+        <span><strong>A</strong> = 4.00</span> •
+        <span><strong>B</strong> = 3.00</span> •
+        <span><strong>C</strong> = 2.00</span> •
+        <span><strong>D</strong> = 1.00</span> •
+        <span><strong>E</strong> = 0.00</span>
+      </div>
+
+      <!-- Semester Cards Container -->
+      <div id="semesters-container" class="space-y-6"></div>
+
+      <!-- Bottom Nav Step 1 -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <div class="text-sm text-slate-600">
+          Sudah mengisi <strong id="step1-count" class="text-slate-900">0</strong> dari <strong class="text-slate-900">25</strong> mata kuliah.
+        </div>
+        <button type="button" onclick="goToStep(2)"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+          Lanjut ke Pertanyaan Minat
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: 5 PERTANYAAN MINAT ==================== -->
+    <section id="step-2" class="hidden animate-fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">5 Pertanyaan Minat & Gaya Belajar</h2>
+          <p class="text-sm text-slate-500">Pilih satu opsi yang paling menggambarkan dirimu untuk setiap pertanyaan.</p>
+        </div>
+        <div id="quiz-progress-badge" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 w-fit">
+          0 / 5 terjawab
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-5"></div>
+
+      <!-- Bottom Nav Step 2 -->
+      <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="goToStep(1)"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition">
+          ← Kembali ke Nilai
+        </button>
+        <button type="button" onclick="calculateAndShowResults()"
+          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-bold text-sm shadow-lg shadow-cyan-600/20 transition flex items-center justify-center gap-2">
+          Lihat Hasil Analisis & Target Smt 4
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: HASIL & TARGET SMT 4 ==================== -->
+    <section id="step-3" class="hidden animate-fade-in space-y-6">
+      <!-- Top Action Bar (Hidden on print) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <button type="button" onclick="goToStep(2)"
+          class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition">
+          ← Ubah Jawaban Minat
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="goToStep(1)"
+            class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition">
+            Edit Nilai
+          </button>
+          <button type="button" onclick="window.print()"
+            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center gap-2 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            Cetak / Simpan PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Highlight Winner Card -->
+      <div id="winner-card" class="bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-700 print-break-inside-avoid print-shadow-none">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Bar Chart & Score Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 print-break-inside-avoid">
+        <div class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm print-shadow-none">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Persentase Kecocokan Kelompok Keahlian</h3>
+              <p class="text-xs text-slate-500">Gabungan 55% bobot nilai akademik relevan + 45% bobot minat.</p>
+            </div>
+          </div>
+          <div id="bars-container" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm print-shadow-none flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3">Ringkasan Akademik Kamu</h3>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                <div class="text-xs text-slate-500 font-medium">IPK Sementara</div>
+                <div id="summary-ipk" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">0.00</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                <div class="text-xs text-slate-500 font-medium">Total SKS Dinilai</div>
+                <div id="summary-sks" class="text-2xl font-extrabold text-cyan-700 tabular-nums mt-0.5">0</div>
+              </div>
+            </div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Kekuatan Utama (Nilai Tertinggi)</div>
+            <ul id="summary-strengths" class="space-y-1.5 text-sm text-slate-700"></ul>
+          </div>
+          <p class="mt-4 text-xs text-slate-400 border-t border-slate-100 pt-3">
+            * Hasil ini adalah rekomendasi awal untuk bahan refleksi dan diskusi bersama dosen wali akademik.
+          </p>
+        </div>
+      </div>
+
+      <!-- Semester 4 Targets Section -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm print-break-inside-avoid print-shadow-none">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-200">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-2">
+              Persiapan Portofolio • Semester 4 (21 SKS)
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Target Mata Kuliah Semester 4</h3>
+            <p class="text-sm text-slate-500">Prioritas nilai dan saran proyek/portofolio untuk mempersiapkan diri masuk KK pilihanmu.</p>
+          </div>
+          <div class="no-print min-w-[260px]">
+            <label for="target-kk-select" class="block text-xs font-semibold text-slate-600 mb-1.5">Lihat target untuk KK:</label>
+            <select id="target-kk-select" onchange="renderSemester4Targets(this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <option value="nuklir">Fisika Nuklir</option>
+              <option value="instrumentasi">Fisika Instrumentasi dan Robotika</option>
+              <option value="bumi">Fisika Bumi</option>
+              <option value="astro">Fisika Astro</option>
+              <option value="material">Fisika Material</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Selected KK Target Banner -->
+        <div id="target-kk-banner" class="mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+
+        <!-- Semester 4 Table (Desktop) / Cards (Mobile) -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <th class="py-3 px-3">Mata Kuliah Semester 4</th>
+                <th class="py-3 px-3 text-center">SKS</th>
+                <th class="py-3 px-3">Prioritas</th>
+                <th class="py-3 px-3 text-center">Target Min.</th>
+                <th class="py-3 px-3">Fokus Portofolio / Proyek</th>
+              </tr>
+            </thead>
+            <tbody id="sem4-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- General Portfolio Tips -->
+        <div id="portfolio-tips" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Footer print note -->
+      <div class="hidden print:block text-center text-xs text-slate-400 pt-4 border-t border-slate-200">
+        Dokumen ini dibuat secara otomatis melalui Kompas Pemilihan KK Fisika — UIN Sunan Gunung Djati Bandung (Tanpa penyimpanan data server).
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>© 2026 Kompas Pemilihan KK Fisika • UIN Sunan Gunung Djati Bandung</div>
+      <div>Dibuat sebagai aplikasi web statis (client-side only, siap deploy)</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA MASTER: MATA KULIAH SEMESTER 1–3 (Lampiran 1)
+    // =========================================================================
+    const GRADE_OPTIONS = [
+      { label: '-- Pilih --', value: '' },
+      { label: 'A (4.00)', value: '4.0' },
+      { label: 'B (3.00)', value: '3.0' },
+      { label: 'C (2.00)', value: '2.0' },
+      { label: 'D (1.00)', value: '1.0' },
+      { label: 'E (0.00)', value: '0.0' },
+    ];
+
+    const COURSES_SMT_1_3 = [
+      // Semester 1
+      { id: 'fd1', smt: 1, name: 'Fisika Dasar 1', sks: 4, w: { nuklir: 2, instrumentasi: 2, bumi: 2, astro: 3, material: 2 } },
+      { id: 'pfm', smt: 1, name: 'Pengantar Fisika Matematika', sks: 4, w: { nuklir: 2, instrumentasi: 2, bumi: 2, astro: 3, material: 2 } },
+      { id: 'bio', smt: 1, name: 'Biologi Umum', sks: 2, w: { nuklir: 1, instrumentasi: 0, bumi: 1, astro: 0, material: 1 } },
+      { id: 'arab', smt: 1, name: 'Bahasa Arab', sks: 2, w: { nuklir: 0, instrumentasi: 0, bumi: 0, astro: 0, material: 0 } },
+      { id: 'bind', smt: 1, name: 'Bahasa Indonesia', sks: 2, w: { nuklir: 0, instrumentasi: 0, bumi: 0, astro: 0, material: 0 } },
+      { id: 'pnc', smt: 1, name: 'Pancasila', sks: 2, w: { nuklir: 0, instrumentasi: 0, bumi: 0, astro: 0, material: 0 } },
+      { id: 'akh', smt: 1, name: 'Ilmu Akhlak', sks: 2, w: { nuklir: 0, instrumentasi: 0, bumi: 0, astro: 0, material: 0 } },
+      { id: 'pfd1', smt: 1, name: 'Praktikum Fisika Dasar 1', sks: 1, w: { nuklir: 1, instrumentasi: 2, bumi: 1, astro: 1, material: 2 } },
+      { id: 'kwn', smt: 1, name: 'Kewarganegaraan', sks: 1, w: { nuklir: 0, instrumentasi: 0, bumi: 0, astro: 0, material: 0 } },
+      // Semester 2
+      { id: 'fd2', smt: 2, name: 'Fisika Dasar 2', sks: 4, w: { nuklir: 2, instrumentasi: 3, bumi: 2, astro: 2, material: 2 } },
+      { id: 'fm1', smt: 2, name: 'Fisika Matematika 1', sks: 3, w: { nuklir: 3, instrumentasi: 2, bumi: 2, astro: 3, material: 2 } },
+      { id: 'mpd', smt: 2, name: 'Metode Pengukuran dan Pengolahan Data Fisis', sks: 3, w: { nuklir: 2, instrumentasi: 3, bumi: 3, astro: 2, material: 2 } },
+      { id: 'kim', smt: 2, name: 'Kimia Umum', sks: 3, w: { nuklir: 3, instrumentasi: 0, bumi: 2, astro: 1, material: 4 } },
+      { id: 'bing', smt: 2, name: 'Bahasa Inggris', sks: 2, w: { nuklir: 1, instrumentasi: 1, bumi: 1, astro: 1, material: 1 } },
+      { id: 'sfpi', smt: 2, name: 'Sains Fisika dalam Peradaban Islam', sks: 2, w: { nuklir: 0, instrumentasi: 0, bumi: 0, astro: 1, material: 0 } },
+      { id: 'fiq', smt: 2, name: 'Ilmu Fiqih', sks: 2, w: { nuklir: 0, instrumentasi: 0, bumi: 0, astro: 0, material: 0 } },
+      { id: 'pfd2', smt: 2, name: 'Praktikum Fisika Dasar 2', sks: 1, w: { nuklir: 1, instrumentasi: 2, bumi: 1, astro: 1, material: 2 } },
+      // Semester 3
+      { id: 'fmod', smt: 3, name: 'Fisika Modern', sks: 4, w: { nuklir: 5, instrumentasi: 1, bumi: 1, astro: 4, material: 3 } },
+      { id: 'fm2', smt: 3, name: 'Fisika Matematika 2', sks: 3, w: { nuklir: 3, instrumentasi: 2, bumi: 3, astro: 4, material: 2 } },
+      { id: 'elk', smt: 3, name: 'Elektronika', sks: 3, w: { nuklir: 2, instrumentasi: 5, bumi: 1, astro: 1, material: 1 } },
+      { id: 'mek', smt: 3, name: 'Mekanika', sks: 3, w: { nuklir: 2, instrumentasi: 2, bumi: 4, astro: 5, material: 2 } },
+      { id: 'eks1', smt: 3, name: 'Eksperimen Fisika 1', sks: 2, w: { nuklir: 2, instrumentasi: 3, bumi: 2, astro: 1, material: 3 } },
+      { id: 'ksfq', smt: 3, name: 'Kajian Sains Fisika dalam Al-Quran', sks: 2, w: { nuklir: 0, instrumentasi: 0, bumi: 0, astro: 1, material: 0 } },
+      { id: 'pelk', smt: 3, name: 'Praktikum Elektronika', sks: 1, w: { nuklir: 1, instrumentasi: 4, bumi: 1, astro: 0, material: 1 } },
+      { id: 'mpl', smt: 3, name: 'Metode Pengelolaan Laboratorium Fisika 1', sks: 1, w: { nuklir: 2, instrumentasi: 2, bumi: 2, astro: 1, material: 3 } },
+    ];
+
+    // =========================================================================
+    // DATA MASTER: KELOMPOK KEAHLIAN (KK)
+    // =========================================================================
+    const KK_DATA = {
+      nuklir: {
+        id: 'nuklir',
+        name: 'Fisika Nuklir',
+        short: 'Nuklir',
+        emoji: '☢️',
+        color: 'from-amber-500 to-orange-600',
+        barColor: 'bg-gradient-to-r from-amber-500 to-orange-500',
+        badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+        desc: 'Berfokus pada struktur inti atom, radioaktivitas, proteksi radiasi, dosimetri, serta aplikasinya di bidang energi, medis (radioterapi), dan industri.',
+        strengthText: 'Kekuatanmu menonjol pada konsep Fisika Modern, perhitungan kuantum/matematis, dan ketelitian terhadap prosedur keselamatan laboratorium.'
+      },
+      instrumentasi: {
+        id: 'instrumentasi',
+        name: 'Fisika Instrumentasi dan Robotika',
+        short: 'Instrumentasi & Robotika',
+        emoji: '🤖',
+        color: 'from-cyan-500 to-blue-600',
+        barColor: 'bg-gradient-to-r from-cyan-500 to-blue-500',
+        badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+        desc: 'Merancang sistem sensor, akuisisi data, mikrokontroler, IoT, sistem kendali otomatis, dan robotika untuk kebutuhan industri maupun riset.',
+        strengthText: 'Kekuatanmu menonjol pada Elektronika, praktikum rangkaian, pengolahan data fisis, serta ketertarikan membangun prototipe nyata.'
+      },
+      bumi: {
+        id: 'bumi',
+        name: 'Fisika Bumi',
+        short: 'Geofisika / Bumi',
+        emoji: '🌍',
+        color: 'from-emerald-500 to-teal-600',
+        barColor: 'bg-gradient-to-r from-emerald-500 to-teal-500',
+        badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        desc: 'Mempelajari dinamika bumi, seismologi, mitigasi bencana, eksplorasi sumber daya (air tanah, panas bumi, mineral), dan geofisika lingkungan.',
+        strengthText: 'Kekuatanmu menonjol pada analisis data pengukuran, Mekanika, Fisika Matematika, dan ketertarikan pada fenomena alam skala besar.'
+      },
+      astro: {
+        id: 'astro',
+        name: 'Fisika Astro',
+        short: 'Astrofisika',
+        emoji: '🔭',
+        color: 'from-indigo-500 to-violet-600',
+        barColor: 'bg-gradient-to-r from-indigo-500 to-violet-500',
+        badgeBg: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        desc: 'Mengkaji bintang, planet, galaksi, kosmologi, mekanika benda langit, serta observasi astronomi dan pemodelan komputasi antariksa.',
+        strengthText: 'Kekuatanmu menonjol pada Mekanika, Fisika Modern, Fisika Matematika, dan rasa ingin tahu tinggi terhadap fenomena alam semesta.'
+      },
+      material: {
+        id: 'material',
+        name: 'Fisika Material',
+        short: 'Material',
+        emoji: '🧪',
+        color: 'from-rose-500 to-pink-600',
+        barColor: 'bg-gradient-to-r from-rose-500 to-pink-500',
+        badgeBg: 'bg-rose-50 text-rose-800 border-rose-200',
+        desc: 'Fokus pada sintesis dan karakterisasi material baru (semikonduktor, nanomaterial, polimer, komposit, baterai) untuk inovasi teknologi dan energi.',
+        strengthText: 'Kekuatanmu menonjol pada Kimia Umum, Fisika Modern, praktikum eksperimen, dan ketelitian dalam analisis sifat fisis zat.'
+      }
+    };
+
+    // =========================================================================
+    // DATA MASTER: 5 PERTANYAAN MINAT
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. Jika diberi proyek bebas di semester depan, topik mana yang paling membuatmu bersemangat?',
+        options: [
+          { kk: 'nuklir', text: 'Simulasi peluruhan radioaktif, proteksi radiasi, atau aplikasi nuklir medis.' },
+          { kk: 'instrumentasi', text: 'Membangun alat berbasis sensor, mikrokontroler (Arduino/ESP32), atau robot otomatis.' },
+          { kk: 'bumi', text: 'Memetakan struktur bawah permukaan tanah, analisis gempa, atau potensi air tanah.' },
+          { kk: 'astro', text: 'Menganalisis data spektrum bintang, lintasan planet, atau observasi langit malam.' },
+          { kk: 'material', text: 'Mensintesis material baru (seperti nanokomposit atau lapisan tipis) dan menguji sifatnya.' }
+        ]
+      },
+      {
+        q: '2. Lingkungan kerja seperti apa yang paling kamu impikan setelah lulus nanti?',
+        options: [
+          { kk: 'nuklir', text: 'Fasilitas riset energi, rumah sakit (fisikawan medik), atau badan pengawas radiasi.' },
+          { kk: 'instrumentasi', text: 'Startup teknologi, industri otomasi, R&D perangkat IoT, atau manufaktur cerdas.' },
+          { kk: 'bumi', text: 'Kerja lapangan & analisis di BMKG, pertambangan, panas bumi, atau konsultan kebencanaan.' },
+          { kk: 'astro', text: 'Observatorium, lembaga antariksa, pusat riset, atau edukasi/komputasi sains.' },
+          { kk: 'material', text: 'Laboratorium industri baterai/semikonduktor, manufaktur maju, atau lembaga riset material.' }
+        ]
+      },
+      {
+        q: '3. Saat belajar Fisika, aktivitas mana yang paling kamu nikmati?',
+        options: [
+          { kk: 'nuklir', text: 'Memahami reaksi mikroskopis, energi inti, dan standar keselamatan yang ketat.' },
+          { kk: 'instrumentasi', text: 'Menyolder rangkaian, ngoding program kendali, dan melakukan debugging alat.' },
+          { kk: 'bumi', text: 'Mengolah data sinyal/gelombang alam dan membuat peta atau visualisasi spasial.' },
+          { kk: 'astro', text: 'Menurunkan persamaan teoretis yang rumit dan memodelkan fenomena dengan komputer.' },
+          { kk: 'material', text: 'Bereksperimen di lab kimia-fisika dan menginterpretasikan grafik uji karakterisasi.' }
+        ]
+      },
+      {
+        q: '4. Perangkat atau alat apa yang paling ingin kamu kuasai lebih dalam?',
+        options: [
+          { kk: 'nuklir', text: 'Detektor radiasi (Geiger-Muller/sintilasi) dan software simulasi partikel.' },
+          { kk: 'instrumentasi', text: 'Osiloskop, PLC, PCB design software, serta sensor-sensor modern.' },
+          { kk: 'bumi', text: 'Seismograf, geolistrik, GPS geodetik, dan software pemetaan (GIS).' },
+          { kk: 'astro', text: 'Teleskop, kamera CCD astronomi, dan bahasa pemrograman analisis data (Python).' },
+          { kk: 'material', text: 'Alat karakterisasi seperti XRD, SEM, FTIR, dan furnace sintesis material.' }
+        ]
+      },
+      {
+        q: '5. Masalah besar mana yang paling ingin kamu bantu pecahkan lewat ilmu Fisika?',
+        options: [
+          { kk: 'nuklir', text: 'Penyediaan energi bersih densitas tinggi dan peningkatan akurasi terapi kanker.' },
+          { kk: 'instrumentasi', text: 'Efisiensi industri dan kemudahan hidup melalui sistem otomatis dan cerdas.' },
+          { kk: 'bumi', text: 'Mitigasi bencana gempa/tsunami dan pengelolaan sumber daya bumi yang berkelanjutan.' },
+          { kk: 'astro', text: 'Menjawab misteri asal-usul alam semesta, exoplanet, dan cuaca antariksa.' },
+          { kk: 'material', text: 'Menciptakan material super kuat, ringan, atau baterai yang lebih awet dan ramah lingkungan.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA MASTER: TARGET MATA KULIAH SEMESTER 4 (Lampiran 2)
+    // =========================================================================
+    const SEM4_COURSES = [
+      { id: 'fm3', name: 'Fisika Matematika 3', sks: 3 },
+      { id: 'elkl', name: 'Elektronika Lanjut', sks: 3 },
+      { id: 'gel', name: 'Gelombang', sks: 3 },
+      { id: 'mekl', name: 'Mekanika Lanjut', sks: 3 },
+      { id: 'lismag', name: 'Listrik Magnet', sks: 3 },
+      { id: 'termo', name: 'Termodinamika', sks: 3 },
+      { id: 'eks2', name: 'Eksperimen Fisika 2', sks: 2 },
+      { id: 'pelkl', name: 'Praktikum Elektronika Lanjut', sks: 1 },
+    ];
+
+    // Priority: 3 = Sangat Penting, 2 = Penting, 1 = Pendukung
+    const SEM4_TARGETS = {
+      nuklir: {
+        tagline: 'Perkuat fondasi Matematika, Listrik-Magnet, dan Eksperimen untuk bersiap ke Fisika Inti & Proteksi Radiasi.',
+        courses: {
+          fm3:    { p: 3, min: 'A', focus: 'Persamaan diferensial parsial & fungsi khusus untuk pemodelan reaksi inti.' },
+          elkl:   { p: 2, min: 'B', focus: 'Pahami penguat pulsa (amplifier) yang mirip dengan sistem detektor radiasi.' },
+          gel:    { p: 2, min: 'B', focus: 'Konsep propagasi gelombang untuk memahami interaksi radiasi elektromagnetik.' },
+          mekl:   { p: 2, min: 'B', focus: 'Konservasi energi & momentum untuk analisis tumbukan partikel.' },
+          lismag: { p: 3, min: 'A', focus: 'Gerak partikel bermuatan dalam medan listrik-magnet (akselerator & spektrometer).' },
+          termo:  { p: 2, min: 'B', focus: 'Dasar termodinamika reaktor dan efisiensi sistem energi panas.' },
+          eks2:   { p: 3, min: 'A', focus: 'Buat laporan praktikum sangat rapi dengan analisis ketidakpastian data presisi.' },
+          pelkl:  { p: 1, min: 'B', focus: 'Keterampilan dasar merangkai dan membaca sinyal dari alat ukur elektronik.' }
+        },
+        tips: [
+          { title: 'Proyek Mini', desc: 'Buat simulasi peluruhan radioaktif atau statistik pencacahan radiasi menggunakan Python.' },
+          { title: 'Portofolio Lab', desc: 'Kumpulkan laporan Eksperimen Fisika 2 dengan format jurnal ilmiah dan analisis error yang kuat.' },
+          { title: 'Eksplorasi', desc: 'Mulai ikuti webinar proteksi radiasi atau fisika medik (BRIN / BAPETEN).' }
+        ]
+      },
+      instrumentasi: {
+        tagline: 'Fokus maksimal di Elektronika Lanjut & Praktikum sebagai tiket emas masuk KK Instrumentasi dan Robotika.',
+        courses: {
+          fm3:    { p: 1, min: 'B', focus: 'Transformasi Laplace/Fourier untuk analisis sinyal dan sistem kendali dasar.' },
+          elkl:   { p: 3, min: 'A', focus: 'Kuasai Op-Amp, filter aktif, ADC/DAC, dan sistem antarmuka sensor.' },
+          gel:    { p: 2, min: 'B', focus: 'Dasar gelombang akustik/ultrasonik & optik untuk aplikasi sensor jarak.' },
+          mekl:   { p: 2, min: 'B', focus: 'Kinematika & dinamika untuk pemahaman dasar aktuator dan lengan robot.' },
+          lismag: { p: 3, min: 'A', focus: 'Prinsip induksi elektromagnetik untuk motor listrik, solenoid, dan sensor magnet.' },
+          termo:  { p: 1, min: 'B', focus: 'Manajemen panas pada komponen daya dan pemahaman sensor suhu.' },
+          eks2:   { p: 2, min: 'B', focus: 'Latih akuisisi data otomatis menggunakan mikrokontroler jika memungkinkan.' },
+          pelkl:  { p: 3, min: 'A', focus: 'Dokumentasikan setiap rangkaian & PCB ke dalam portofolio GitHub/PDF.' }
+        },
+        tips: [
+          { title: 'Proyek IoT / Robotika', desc: 'Bangun 1–2 prototipe alat sederhana (misal: monitoring suhu/kelembapan atau line follower).' },
+          { title: 'Dokumentasi GitHub', desc: 'Simpan skematik rangkaian, kode C++/Arduino, dan video demo singkat proyekmu.' },
+          { title: 'Skill Tambahan', desc: 'Pelajari desain PCB (KiCad/EasyEDA) dan dasar pemrograman mikrokontroler ESP32.' }
+        ]
+      },
+      bumi: {
+        tagline: 'Bangun pemahaman kuat di Gelombang, Mekanika Lanjut, dan Listrik Magnet untuk metode geofisika.',
+        courses: {
+          fm3:    { p: 2, min: 'B', focus: 'Analisis vektor & deret Fourier untuk pengolahan sinyal geofisika.' },
+          elkl:   { p: 1, min: 'B', focus: 'Pahami cara kerja dasar instrumen perekam data lapangan (logger).' },
+          gel:    { p: 3, min: 'A', focus: 'Sangat vital untuk memahami perambatan gelombang seismik di dalam bumi.' },
+          mekl:   { p: 3, min: 'A', focus: 'Teori elastisitas dan dinamika fluida/batuan penyusun kerak bumi.' },
+          lismag: { p: 3, min: 'A', focus: 'Dasar metode geolistrik, geomagnet, dan elektromagnetik bawah permukaan.' },
+          termo:  { p: 2, min: 'B', focus: 'Konsep perpindahan panas untuk eksplorasi energi panas bumi (geothermal).' },
+          eks2:   { p: 2, min: 'B', focus: 'Fokus pada pengolahan data fisis dan pemodelan grafik dari hasil ukur.' },
+          pelkl:  { p: 1, min: 'C', focus: 'Pengetahuan pendukung untuk troubleshooting alat ukur sederhana di lapangan.' }
+        },
+        tips: [
+          { title: 'Pengolahan Data', desc: 'Latih analisis data deret waktu (seismik/cuaca) memakai Python atau MATLAB.' },
+          { title: 'Software Pemetaan', desc: 'Kenali dasar QGIS untuk membuat peta kontur atau visualisasi sebaran data.' },
+          { title: 'Komunitas', desc: 'Ikuti kegiatan himpunan geofisika atau studi kasus mitigasi bencana di Jawa Barat.' }
+        ]
+      },
+      astro: {
+        tagline: 'Maksimalkan nilai Fisika Matematika 3, Mekanika Lanjut, dan Gelombang sebagai pilar utama Astrofisika.',
+        courses: {
+          fm3:    { p: 3, min: 'A', focus: 'Kuasai kalkulus vektor dan fungsi khusus untuk pemodelan teoretis bintang.' },
+          elkl:   { p: 1, min: 'C', focus: 'Pemahaman dasar mengenai sistem detektor/sensor cahaya (CCD).' },
+          gel:    { p: 3, min: 'A', focus: 'Optika, interferensi, efek Doppler, dan dasar spektroskopi bintang.' },
+          mekl:   { p: 3, min: 'A', focus: 'Mekanika benda langit (orbit Kepler, masalah dua benda, gravitasi).' },
+          lismag: { p: 2, min: 'B', focus: 'Radiasi elektromagnetik kosmik, plasma bintang, dan medan magnet planet.' },
+          termo:  { p: 2, min: 'B', focus: 'Radiasi benda hitam (Planck/Wien) untuk menentukan suhu permukaan bintang.' },
+          eks2:   { p: 2, min: 'B', focus: 'Fokus pada eksperimen optik dan ketelitian analisis statistik data.' },
+          pelkl:  { p: 1, min: 'C', focus: 'Pendukung dasar untuk sistem instrumen observasi sederhana.' }
+        },
+        tips: [
+          { title: 'Komputasi Sains', desc: 'Buat mini-proyek simulasi orbit planet atau analisis kurva cahaya di Python.' },
+          { title: 'Observasi', desc: 'Aktif di klub astronomi kampus/komunitas untuk mengasah pengalaman pengamatan.' },
+          { title: 'Literasi Riset', desc: 'Biasakan membaca artikel sains populer/jurnal dasar terkait astrofisika & kosmologi.' }
+        ]
+      },
+      material: {
+        tagline: 'Prioritaskan Termodinamika, Listrik Magnet, dan Eksperimen Fisika 2 untuk riset sintesis & karakterisasi.',
+        courses: {
+          fm3:    { p: 2, min: 'B', focus: 'Konsep matematika untuk pemodelan struktur kristal dan difusi zat.' },
+          elkl:   { p: 1, min: 'C', focus: 'Karakteristik komponen semikonduktor (dioda, transistor) sebagai aplikasi material.' },
+          gel:    { p: 2, min: 'B', focus: 'Difraksi dan interferensi gelombang sebagai dasar memahami alat XRD.' },
+          mekl:   { p: 2, min: 'B', focus: 'Konsep tegangan-regangan untuk memahami sifat mekanik material.' },
+          lismag: { p: 3, min: 'A', focus: 'Sifat listrik & magnet zat (dielektrik, feromagnetik, semikonduktor).' },
+          termo:  { p: 3, min: 'A', focus: 'Diagram fasa, kestabilan termal, dan energi bebas untuk sintesis material.' },
+          eks2:   { p: 3, min: 'A', focus: 'Disiplin SOP lab, ketelitian penimbangan/pengukuran, dan analisis grafik data.' },
+          pelkl:  { p: 1, min: 'C', focus: 'Pendukung untuk pengukuran karakterisasi kelistrikan material (I-V curve).' }
+        },
+        tips: [
+          { title: 'Review Jurnal', desc: 'Buat ringkasan 1 topik material masa depan (misal: baterai Li-ion, perovskit, atau nanomaterial).' },
+          { title: 'Skill Analisis', desc: 'Pelajari cara membaca grafik dasar XRD, FTIR, atau kurva histeresis magnet.' },
+          { title: 'Keterampilan Lab', desc: 'Bangun reputasi rapi dan teliti saat praktikum agar mudah diajak proyek riset dosen.' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentStep = 1;
+    let grades = {};     // { courseId: numericValueString }
+    let quizAnswers = {}; // { questionIndex: kkId }
+    let lastResults = null;
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSemesterForms();
+      renderQuiz();
+      updateHeaderStats();
+      updateStepperUI();
+      renderSemester4Targets('instrumentasi');
+    });
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warning: 'bg-amber-500 text-white border-amber-400'
+      };
+      toast.className = `px-4 py-2.5 rounded-xl border shadow-lg text-sm font-medium animate-fade-in ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // STEPPER NAVIGATION
+    // =========================================================================
+    function goToStep(step) {
+      currentStep = step;
+      document.getElementById('step-1').classList.toggle('hidden', step !== 1);
+      document.getElementById('step-2').classList.toggle('hidden', step !== 2);
+      document.getElementById('step-3').classList.toggle('hidden', step !== 3);
+      updateStepperUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStepperUI() {
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById(`step-btn-${n}`);
+        const num = document.getElementById(`step-num-${n}`);
+        if (n === currentStep) {
+          btn.className = 'w-full text-left p-3 sm:p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-50 text-cyan-950 shadow-sm transition-all flex items-center gap-3';
+          num.className = 'w-8 h-8 rounded-xl bg-cyan-600 text-white flex items-center justify-center font-bold text-sm shrink-0';
+        } else if (n < currentStep) {
+          btn.className = 'w-full text-left p-3 sm:p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 text-emerald-900 hover:bg-emerald-50 transition-all flex items-center gap-3';
+          num.className = 'w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0';
+        } else {
+          btn.className = 'w-full text-left p-3 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-500 hover:border-slate-300 transition-all flex items-center gap-3';
+          num.className = 'w-8 h-8 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm shrink-0';
+        }
+      });
+    }
+
+    // =========================================================================
+    // STEP 1: RENDER GRADE INPUTS
+    // =========================================================================
+    function renderSemesterForms() {
+      const container = document.getElementById('semesters-container');
+      const semMeta = [
+        { smt: 1, title: 'Semester 1', accent: 'bg-fuchsia-50 border-fuchsia-200 text-fuchsia-800', totalSks: 20 },
+        { smt: 2, title: 'Semester 2', accent: 'bg-slate-100 border-slate-200 text-slate-800', totalSks: 20 },
+        { smt: 3, title: 'Semester 3', accent: 'bg-amber-50 border-amber-200 text-amber-800', totalSks: 19 },
+      ];
+
+      container.innerHTML = semMeta.map(meta => {
+        const list = COURSES_SMT_1_3.filter(c => c.smt === meta.smt);
+        const rows = list.map(c => {
+          const currentVal = grades[c.id] ?? '';
+          const optionsHtml = GRADE_OPTIONS.map(opt =>
+            `<option value="${opt.value}" ${currentVal === opt.value ? 'selected' : ''}>${opt.label}</option>`
+          ).join('');
+
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl bg-slate-50/70 hover:bg-slate-100/80 border border-slate-200/80 transition">
+              <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-bold text-slate-600 shrink-0 tabular-nums">${c.sks} SKS</span>
+                <label for="grade-${c.id}" class="text-sm font-medium text-slate-800 leading-snug">${c.name}</label>
+              </div>
+              <select id="grade-${c.id}" onchange="setGrade('${c.id}', this.value)"
+                class="w-full sm:w-40 px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                ${optionsHtml}
+              </select>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between ${meta.accent}">
+              <h3 class="font-bold text-sm sm:text-base">${meta.title}</h3>
+              <span class="text-xs font-semibold opacity-80">${list.length} Mata Kuliah • ${meta.totalSks} SKS</span>
+            </div>
+            <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${rows}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setGrade(courseId, value) {
+      if (value === '') {
+        delete grades[courseId];
+      } else {
+        grades[courseId] = value;
+      }
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      let totalBobot = 0;
+      let totalSks = 0;
+      let count = 0;
+
+      COURSES_SMT_1_3.forEach(c => {
+        if (grades[c.id] !== undefined && grades[c.id] !== '') {
+          const val = parseFloat(grades[c.id]);
+          totalBobot += val * c.sks;
+          totalSks += c.sks;
+          count++;
+        }
+      });
+
+      const ipk = totalSks > 0 ? (totalBobot / totalSks) : 0;
+      document.getElementById('header-ipk').textContent = ipk.toFixed(2);
+      document.getElementById('header-sks').textContent = `${totalSks} / 59 SKS dinilai`;
+      const step1Count = document.getElementById('step1-count');
+      if (step1Count) step1Count.textContent = count;
+    }
+
+    function loadPreset(type) {
+      if (type === 'acak') {
+        const pool = ['4.0', '3.0', '3.0', '3.0', '2.0'];
+        COURSES_SMT_1_3.forEach(c => {
+          grades[c.id] = pool[Math.floor(Math.random() * pool.length)];
+        });
+        showToast('Contoh nilai acak (A/B/C/D/E) berhasil diisi!', 'info');
+      } else if (type === 'robotika') {
+        COURSES_SMT_1_3.forEach(c => {
+          if (['elk', 'pelk', 'mpd', 'fd2', 'eks1'].includes(c.id)) grades[c.id] = '4.0';
+          else if (['fd1', 'pfm', 'fm1', 'fm2', 'mek', 'pfd1', 'pfd2', 'mpl'].includes(c.id)) grades[c.id] = '3.0';
+          else grades[c.id] = '3.0';
+        });
+        showToast('Preset nilai kuat di Instrumentasi & Robotika dimuat!', 'success');
+      }
+      renderSemesterForms();
+      updateHeaderStats();
+    }
+
+    function resetGrades() {
+      grades = {};
+      renderSemesterForms();
+      updateHeaderStats();
+      showToast('Semua nilai berhasil di-reset.', 'warning');
+    }
+
+    // =========================================================================
+    // STEP 2: RENDER QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          const isSelected = quizAnswers[qIdx] === opt.kk;
+          return `
+            <button type="button" onclick="selectQuizAnswer(${qIdx}, '${opt.kk}')"
+              class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${
+                isSelected
+                  ? 'border-cyan-500 bg-cyan-50 text-cyan-950 shadow-sm'
+                  : 'border-slate-200 bg-slate-50/50 hover:border-slate-300 hover:bg-slate-50 text-slate-700'
+              }">
+              <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold ${
+                isSelected ? 'border-cyan-600 bg-cyan-600 text-white' : 'border-slate-300 text-slate-400'
+              }">
+                ${isSelected ? '✓' : String.fromCharCode(65 + oIdx)}
+              </span>
+              <span class="text-sm leading-relaxed font-medium">${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-4">${item.q}</h3>
+            <div class="space-y-2.5">${optionsHtml}</div>
+          </div>
+        `;
+      }).join('');
+      updateQuizProgress();
+    }
+
+    function selectQuizAnswer(qIdx, kkId) {
+      quizAnswers[qIdx] = kkId;
+      renderQuiz();
+    }
+
+    function updateQuizProgress() {
+      const answered = Object.keys(quizAnswers).length;
+      const badge = document.getElementById('quiz-progress-badge');
+      badge.textContent = `${answered} / 5 terjawab`;
+      if (answered === 5) {
+        badge.className = 'px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 w-fit';
+      } else {
+        badge.className = 'px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 w-fit';
+      }
+    }
+
+    // =========================================================================
+    // STEP 3: CALCULATION & RESULTS
+    // =========================================================================
+    function calculateAndShowResults() {
+      const answeredCount = Object.keys(quizAnswers).length;
+      if (answeredCount < 5) {
+        showToast(`Lengkapi semua pertanyaan minat (${answeredCount}/5 terjawab).`, 'warning');
+        return;
+      }
+
+      const kkIds = ['nuklir', 'instrumentasi', 'bumi', 'astro', 'material'];
+      const academicRaw = {};
+      const academicMax = {};
+      const interestRaw = {};
+
+      kkIds.forEach(k => {
+        academicRaw[k] = 0;
+        academicMax[k] = 0;
+        interestRaw[k] = 0;
+      });
+
+      // Academic weighting
+      let hasAnyGrade = false;
+      COURSES_SMT_1_3.forEach(c => {
+        if (grades[c.id] !== undefined && grades[c.id] !== '') {
+          hasAnyGrade = true;
+          const val = parseFloat(grades[c.id]); // 0 to 4.0
+          kkIds.forEach(k => {
+            const weight = c.w[k] || 0;
+            if (weight > 0) {
+              academicRaw[k] += val * weight;
+              academicMax[k] += 4.0 * weight;
+            }
+          });
+        }
+      });
+
+      // Interest weighting
+      Object.values(quizAnswers).forEach(kkId => {
+        if (interestRaw[kkId] !== undefined) interestRaw[kkId] += 1;
+      });
+
+      // Combine scores
+      const results = kkIds.map(k => {
+        const acadPct = academicMax[k] > 0 ? (academicRaw[k] / academicMax[k]) * 100 : 50; // neutral if no grades
+        const intPct = (interestRaw[k] / 5) * 100;
+        const total = hasAnyGrade ? (acadPct * 0.55 + intPct * 0.45) : intPct;
+        return {
+          id: k,
+          score: Math.round(total),
+          acadPct: Math.round(acadPct),
+          intPct: Math.round(intPct),
+          data: KK_DATA[k]
+        };
+      });
+
+      results.sort((a, b) => b.score - a.score);
+      lastResults = results;
+
+      renderResults(results, hasAnyGrade);
+      goToStep(3);
+    }
+
+    function renderResults(results, hasAnyGrade) {
+      const winner = results[0];
+      const runnerUp = results[1];
+
+      // Render Winner Card
+      document.getElementById('winner-card').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wide text-cyan-200 uppercase">
+              🏆 Rekomendasi Utama Untukmu
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-3xl sm:text-4xl">${winner.data.emoji}</span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-white">${winner.data.name}</h2>
+            </div>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">${winner.data.desc}</p>
+            <p class="text-emerald-300 text-xs sm:text-sm font-medium bg-emerald-500/10 border border-emerald-400/20 rounded-xl px-3.5 py-2.5">
+              ${winner.data.strengthText}
+              ${!hasAnyGrade ? ' (Catatan: Belum ada nilai yang diisi, hasil dihitung 100% dari minat.)' : ''}
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-5 text-center min-w-[160px] shrink-0">
+            <div class="text-xs font-semibold text-cyan-200 uppercase tracking-wider">Tingkat Cocok</div>
+            <div class="text-4xl sm:text-5xl font-extrabold text-white mt-1 tabular-nums">${winner.score}%</div>
+            <div class="text-xs text-slate-300 mt-2">
+              Akademik ${hasAnyGrade ? winner.acadPct + '%' : '-'} • Minat ${winner.intPct}%
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+          <span>Alternatif kedua yang juga potensial: <strong class="text-white">${runnerUp.data.emoji} ${runnerUp.data.name} (${runnerUp.score}%)</strong></span>
+        </div>
+      `;
+
+      // Render Bar Chart
+      const barsContainer = document.getElementById('bars-container');
+      barsContainer.innerHTML = results.map((r, idx) => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-2 font-semibold ${idx === 0 ? 'text-slate-900' : 'text-slate-700'}">
+              <span>${r.data.emoji}</span>
+              <span>${r.data.name}</span>
+              ${idx === 0 ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold uppercase">Teratas</span>' : ''}
+            </div>
+            <span class="font-extrabold tabular-nums text-slate-900">${r.score}%</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+            <div class="${r.data.barColor} h-full rounded-full bar-transition" style="width: 0%" data-target="${r.score}%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Skor Nilai: ${hasAnyGrade ? r.acadPct + '%' : 'Belum diisi'}</span>
+            <span>Skor Minat: ${r.intPct}%</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Trigger bar animation
+      setTimeout(() => {
+        barsContainer.querySelectorAll('[data-target]').forEach(el => {
+          el.style.width = el.getAttribute('data-target');
+        });
+      }, 60);
+
+      // Summary stats
+      document.getElementById('summary-ipk').textContent = document.getElementById('header-ipk').textContent;
+      document.getElementById('summary-sks').textContent = document.getElementById('header-sks').textContent.split(' ')[0];
+
+      // Top 4 graded courses
+      const graded = COURSES_SMT_1_3
+        .filter(c => grades[c.id] !== undefined && grades[c.id] !== '')
+        .map(c => ({ name: c.name, val: parseFloat(grades[c.id]) }))
+        .sort((a, b) => b.val - a.val)
+        .slice(0, 4);
+
+      const strengthsEl = document.getElementById('summary-strengths');
+      if (graded.length === 0) {
+        strengthsEl.innerHTML = '<li class="text-slate-400 italic text-xs">Belum ada nilai mata kuliah yang dimasukkan.</li>';
+      } else {
+        strengthsEl.innerHTML = graded.map(g => `
+          <li class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">
+            <span class="truncate pr-2">${g.name}</span>
+            <span class="font-bold text-emerald-700 shrink-0">${g.val.toFixed(1)}</span>
+          </li>
+        `).join('');
+      }
+
+      // Sync Semester 4 Target Dropdown to winner
+      const select = document.getElementById('target-kk-select');
+      select.value = winner.id;
+      renderSemester4Targets(winner.id);
+    }
+
+    // =========================================================================
+    // SEMESTER 4 TARGETS RENDERER
+    // =========================================================================
+    function renderSemester4Targets(kkId) {
+      const kk = KK_DATA[kkId];
+      const target = SEM4_TARGETS[kkId];
+
+      document.getElementById('target-kk-banner').innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">${kk.emoji}</span>
+          <div>
+            <div class="font-bold text-slate-900">Strategi Semester 4 untuk ${kk.name}</div>
+            <div class="text-xs sm:text-sm text-slate-600">${target.tagline}</div>
+          </div>
+        </div>
+      `;
+
+      const pBadge = {
+        3: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 whitespace-nowrap">Sangat Penting</span>',
+        2: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">Penting</span>',
+        1: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap">Pendukung</span>'
+      };
+
+      document.getElementById('sem4-tbody').innerHTML = SEM4_COURSES.map(c => {
+        const info = target.courses[c.id];
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-3 font-semibold text-slate-900 whitespace-nowrap">${c.name}</td>
+            <td class="py-3.5 px-3 text-center text-slate-600 tabular-nums">${c.sks}</td>
+            <td class="py-3.5 px-3">${pBadge[info.p]}</td>
+            <td class="py-3.5 px-3 text-center">
+              <span class="font-bold ${info.p === 3 ? 'text-emerald-700' : 'text-slate-700'} whitespace-nowrap">${info.min}</span>
+            </td>
+            <td class="py-3.5 px-3 text-slate-600 leading-relaxed min-w-[220px]">${info.focus}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('portfolio-tips').innerHTML = target.tips.map(tip => `
+        <div class="p-4 rounded-2xl border ${kk.badgeBg}">
+          <div class="text-xs font-bold uppercase tracking-wider mb-1 opacity-80">${tip.title}</div>
+          <p class="text-sm font-medium leading-relaxed">${tip.desc}</p>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
